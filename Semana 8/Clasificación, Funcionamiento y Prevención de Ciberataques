@@ -16,3 +16,15 @@ vulnerabilidades y construir defensas efectivas tanto a nivel empresarial como p
 
 ## Desarrollo
 
+### 1. Esquema de Clasificación de los Ciberataques
+
+Los ataques informáticos se agrupan en cinco grandes categorías según la fase del ataque o el vector utilizado para comprometer un objetivo:
+
+* **Reconocimiento (Exploración):** Recopilación pasiva o activa de información sobre la infraestructura objetivo antes de lanzar una intrusión.
+* **Ataques de Acceso:** Explotación de credenciales débiles, protocolos inseguros o fallos de configuración para obtener acceso no autorizado a sistemas o interceptar comunicaciones.
+* **Denegación de Servicio (DoS / DDoS):** Saturación de recursos de red o procesamiento para dejar inoperativo un servicio legítimo.
+* **Malware (Software Malicioso):** Programas diseñados para infiltrarse, dañar, robar información o secuestrar sistemas.
+* **Ingeniería Social:** Manipulación psicológica de los usuarios para que revelen información confidencial o ejecuten acciones que comprometen la seguridad.
+
+---
+
