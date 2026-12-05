@@ -28,3 +28,19 @@ Los ataques informáticos se agrupan en cinco grandes categorías según la fase
 
 ---
 
+### 2. Análisis Detallado por Categoría
+
+#### A. Reconocimiento
+* **Funcionamiento:** El atacante mapea la superficie de exposición del objetivo mediante escaneo de equipos (identificación de direcciones IP activas mediante paquetes `ICMP`/`ARP`) y escaneo de puertos (envío de paquetes `TCP`/`UDP` a distintos puertos para descubrir servicios abiertos y versiones de software). El atacante busca sistemas operativos desactualizados, puertos innecesarios abiertos (como `RDP`, `SMB` o `Telnet`) y vulnerabilidades conocidas.
+* **Ejemplo real:** En 2017, antes de desplegar el ataque masivo de *WannaCry*, los atacantes realizaron escaneos masivos a nivel global buscando equipos con el puerto `445` (`SMBv1`) expuesto a internet.
+* **Detección:** Sistemas de Detección de Intrusos (`IDS`) y registros de firewalls que detectan múltiples solicitudes de conexión secuenciales o paquetes malformados desde una misma IP.
+* **Prevención:** Cerrar puertos innecesarios, ocultar banners de versiones de servicios, segmentar redes mediante `VLANs` y configurar reglas estrictas en firewalls perimetrales.
+
+#### B. Ataques de Acceso
+* **Funcionamiento:**
+  * **Ataques de contraseñas:** Fuerza bruta (probar sistemáticamente todas las combinaciones posibles de caracteres) y diccionario (probar listas de palabras comunes, contraseñas filtradas y variantes).
+  * **Hombre en el Medio (MitM):** El atacante se interpone en la comunicación entre dos partes para leer o alterar los datos en tránsito sin que ninguna lo note.
+  * **Suplantación (Spoofing):** *ARP Spoofing* (envío de mensajes ARP falsos en una red local para asociar la dirección MAC del atacante con la IP de la puerta de enlace) y *DHCP Spoofing* (implementación de un servidor DHCP falso que asigna configuraciones de red maliciosas a los clientes).
+* **Ejemplo real:** El ataque a *SolarWinds* (2020) involucró técnicas avanzadas de acceso y suplantación de identidad (falsificación de tokens `SAML`) tras comprometer credenciales internas, permitiendo el acceso silencioso a redes gubernamentales y corporativas.
+* **Detección:** Alertas por múltiples intentos fallidos de inicio de sesión, cambios inesperados en las tablas `ARP` de los dispositivos, detección de servidores `DHCP` no autorizados en la red y advertencias de certificados `SSL/TLS` inválidos.
+* **Prevención:** Autenticación multifactor (`MFA`), políticas de contraseñas robustas, uso de cifrado de extremo a extremo (`HTTPS`, `SSH`, `VPN`) y controles de seguridad en switches (*Port Security*, *DHCP Snooping* y *Dynamic ARP Inspection*).
