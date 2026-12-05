@@ -64,3 +64,26 @@ Los ataques informáticos se agrupan en cinco grandes categorías según la fase
 * **Prevención:** Programas continuos de concientización y simulacros de phishing para empleados, verificación por canales alternativos ante solicitudes inusuales y uso de llaves de seguridad físicas resistentes al phishing.
 
 ---
+
+### 3. Respuestas a las Preguntas de Investigación
+
+#### ¿Qué diferencia hay entre un virus, un gusano y un troyano?
+Aunque todos son tipos de malware, se diferencian principalmente por su método de propagación y su forma de presentación ante el usuario:
+
+| Tipo de Malware | Necesita acción del usuario | Método de propagación | Comportamiento principal |
+| :--- | :--- | :--- | :--- |
+| **Virus** | **Sí.** Requiere que el usuario ejecute el archivo anfitrión infectado. | Se adhiere a programas o documentos legítimos; al ejecutarse, infecta otros archivos locales. | Altera o corrompe archivos y el funcionamiento del sistema huésped. |
+| **Gusano (Worm)** | **No.** Se propaga de forma totalmente autónoma. | Explota vulnerabilidades de red o servicios abiertos para replicarse hacia otros equipos. | Consume ancho de banda y recursos de red al multiplicarse masivamente. |
+| **Troyano** | **Sí.** El usuario lo descarga o ejecuta voluntariamente creyendo que es útil. | No se autorreplica; se disfraza de software legítimo (juegos, cracks, actualizaciones). | Abre puertas traseras (*backdoors*) para robar datos o dar control remoto al atacante. |
+| **Ransomware** | **Variable** (phishing o explotación de red). | Puede propagarse como troyano o incorporar mecanismos de gusano. | Cifra los archivos del sistema y exige un pago (rescate) para entregar la clave de descifrado. |
+
+#### ¿Por qué un escaneo de puertos es el primer paso de muchos ataques?
+Los puertos de red actúan como las puertas de entrada y salida de los servicios de un sistema (por ejemplo, el puerto `80`/`443` para web, `22` para SSH o `3389` para escritorio remoto). Un escaneo de puertos permite al atacante realizar un mapa preciso de qué servicios están activos y qué versiones de software los ejecutan. Sin esta información, lanzar un *exploit* sería actuar a ciegas; con ella, el atacante identifica exactamente qué "puerta" está abierta y qué vulnerabilidad específica puede aprovechar para entrar.
+
+#### ¿Qué ataque se defiende con Port Security y cuál con DHCP Snooping?
+Ambos mecanismos operan en los switches de **capa 2 (enlace de datos)** para proteger la red local:
+* **Port Security:** Defiende contra ataques de inundación de tabla MAC (*MAC Flooding*) y suplantación de dirección MAC (*MAC Spoofing*), así como contra conexiones físicas no autorizadas, limitando la cantidad y las direcciones MAC específicas permitidas en cada puerto físico del switch.
+* **DHCP Snooping:** Defiende contra ataques de *DHCP Spoofing* (servidor DHCP falso o *Rogue DHCP*) y agotamiento de DHCP (*DHCP Starvation*), filtrando los mensajes DHCP para permitir respuestas de asignación de IP únicamente desde puertos configurados como "confiables" (*trusted*).
+
+---
+
