@@ -44,3 +44,15 @@ Los ataques informáticos se agrupan en cinco grandes categorías según la fase
 * **Ejemplo real:** El ataque a *SolarWinds* (2020) involucró técnicas avanzadas de acceso y suplantación de identidad (falsificación de tokens `SAML`) tras comprometer credenciales internas, permitiendo el acceso silencioso a redes gubernamentales y corporativas.
 * **Detección:** Alertas por múltiples intentos fallidos de inicio de sesión, cambios inesperados en las tablas `ARP` de los dispositivos, detección de servidores `DHCP` no autorizados en la red y advertencias de certificados `SSL/TLS` inválidos.
 * **Prevención:** Autenticación multifactor (`MFA`), políticas de contraseñas robustas, uso de cifrado de extremo a extremo (`HTTPS`, `SSH`, `VPN`) y controles de seguridad en switches (*Port Security*, *DHCP Snooping* y *Dynamic ARP Inspection*).
+
+#### C. Denegación de Servicio (DoS y DDoS)
+* **Funcionamiento:** Buscan agotar el ancho de banda, la memoria o la capacidad de CPU de un servidor para impedir que los usuarios legítimos accedan a él. Mientras el `DoS` proviene de una única fuente, el `DDoS` (Distribuido) utiliza una *botnet*: una red de miles o millones de dispositivos infectados (computadoras, routers, cámaras IoT) controlados remotamente por un atacante para enviar tráfico masivo de forma simultánea.
+* **Ejemplo real:** El ataque DDoS contra el proveedor de DNS *Dyn* en 2016, ejecutado mediante la botnet *Mirai* (compuesta por dispositivos IoT comprometidos), logró interrumpir el acceso a plataformas como Twitter, Netflix, Reddit y GitHub en gran parte de Norteamérica y Europa.
+* **Detección:** Picos repentinos e inusuales en el tráfico de red, degradación extrema en los tiempos de respuesta del servidor y recepción masiva de paquetes desde múltiples orígenes geográficos con patrones idénticos.
+* **Prevención:** Uso de redes de distribución de contenido (`CDN`), sistemas de mitigación anti-DDoS en la nube, limitación de tasa de solicitudes (*rate limiting*) y filtrado de tráfico anómalo en el borde de la red.
+
+#### D. Malware
+* **Funcionamiento:** Software hostil que se ejecuta en el sistema víctima con distintos propósitos (espionaje, destrucción, extorsión o control remoto).
+* **Ejemplo real:** *WannaCry* (2017), un ransomware con capacidades de gusano que se propagó automáticamente por redes corporativas aprovechando la vulnerabilidad *EternalBlue* en Windows, cifrando archivos y exigiendo rescates en Bitcoin en más de 150 países.
+* **Detección:** Software antivirus y soluciones `EDR`, análisis heurístico de procesos desconocidos, consumo anómalo de CPU/disco y modificaciones masivas de extensiones de archivos.
+* **Prevención:** Mantener los sistemas operativos y aplicaciones actualizados con los últimos parches de seguridad, aplicar el principio de mínimo privilegio, deshabilitar macros no confiables y mantener copias de seguridad aisladas (*offline*).
