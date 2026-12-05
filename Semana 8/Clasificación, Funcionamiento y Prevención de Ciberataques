@@ -88,3 +88,35 @@ Ambos mecanismos operan en los switches de **capa 2 (enlace de datos)** para pro
 
 ---
 
+
+## Caso Real Documentado: El Ataque a Colonial Pipeline (2021)
+
+En mayo de 2021, **Colonial Pipeline**, el mayor sistema de oleoductos de productos refinados de Estados Unidos, sufrió un ciberataque que obligó a detener sus operaciones durante seis días, provocando escasez de combustible y declaraciones de emergencia en varios estados.
+
+* **Vector de acceso inicial:** Los atacantes del grupo *DarkSide* obtuvieron acceso a la red corporativa mediante una contraseña filtrada de una cuenta `VPN` inactiva que carecía de autenticación multifactor (`MFA`).
+* **Desarrollo del ataque:** Una vez dentro, realizaron tareas de reconocimiento interno, robaron cerca de 100 GB de datos sensibles y desplegaron *ransomware*, cifrando los sistemas de facturación y gestión.
+* **Impacto y resolución:** Aunque los sistemas industriales del oleoducto no fueron cifrados directamente, la empresa detuvo el bombeo por precaución al no poder gestionar la facturación ni garantizar el aislamiento total. Colonial Pipeline terminó pagando un rescate de aproximadamente 4.4 millones de dólares en Bitcoin (parte del cual fue recuperado posteriormente por el Departamento de Justicia de EE. UU.).
+
+---
+
+## Prevención: Detección y Mitigación Integral
+
+Para proteger una infraestructura frente a la cadena completa de ciberataques se requiere una estrategia de **defensa en profundidad**:
+
+1. **Control de Acceso e Identidad:** Implementar `MFA` en todos los accesos remotos y cuentas privilegiadas, eliminar cuentas inactivas y aplicar políticas de contraseñas largas y únicas.
+2. **Seguridad en Capa de Red (Switches y Firewalls):**
+   * Activar *Port Security*, *DHCP Snooping* y *Dynamic ARP Inspection* (`DAI`) en los switches de acceso para neutralizar ataques MitM y de suplantación en redes LAN.
+   * Cerrar puertos no utilizados y segmentar la red para evitar movimientos laterales.
+3. **Gestión de Vulnerabilidades y Endpoints:** Mantener un calendario estricto de parches de seguridad, desplegar soluciones `EDR` con detección basada en comportamiento y utilizar soluciones `IDS`/`IPS` en el perímetro.
+4. **Resiliencia y Respaldos:** Mantener copias de seguridad bajo la regla **3-2-1** (3 copias, en 2 medios distintos, con 1 copia fuera de línea/inmutable) para garantizar la recuperación ante ransomware sin ceder a la extorsión.
+5. **Factor Humano:** Capacitar periódicamente a los usuarios para identificar intentos de phishing, vishing y manipulación psicológica.
+
+---
+
+## Mi Aporte Personal
+
+> Al investigar la relación entre las distintas fases de un ciberataque, comprendí que las amenazas rara vez ocurren de forma aislada; por el contrario, funcionan como una cadena donde una técnica habilita a la siguiente (por ejemplo, un correo de phishing que instala un troyano, el cual permite hacer reconocimiento interno para finalmente desplegar ransomware).
+> 
+> El aprendizaje más valioso de este trabajo fue entender la importancia de la seguridad en los niveles más básicos de la red, como la capa 2 del modelo OSI. Muchas veces se piensa que la ciberseguridad depende únicamente de tener un buen antivirus o un firewall costoso, pero herramientas como *Port Security* y *DHCP Snooping* demuestran que una mala configuración interna en un switch permite que un atacante intercepte todo el tráfico de una oficina mediante *ARP Spoofing* sin siquiera cruzar el firewall perimetral. Asimismo, casos como el de Colonial Pipeline evidencian que una sola cuenta olvidada sin doble factor de autenticación puede paralizar una infraestructura crítica nacional.
+
+---
