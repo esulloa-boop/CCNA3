@@ -56,3 +56,11 @@ Los ataques informáticos se agrupan en cinco grandes categorías según la fase
 * **Ejemplo real:** *WannaCry* (2017), un ransomware con capacidades de gusano que se propagó automáticamente por redes corporativas aprovechando la vulnerabilidad *EternalBlue* en Windows, cifrando archivos y exigiendo rescates en Bitcoin en más de 150 países.
 * **Detección:** Software antivirus y soluciones `EDR`, análisis heurístico de procesos desconocidos, consumo anómalo de CPU/disco y modificaciones masivas de extensiones de archivos.
 * **Prevención:** Mantener los sistemas operativos y aplicaciones actualizados con los últimos parches de seguridad, aplicar el principio de mínimo privilegio, deshabilitar macros no confiables y mantener copias de seguridad aisladas (*offline*).
+
+#### E. Ingeniería Social
+* **Funcionamiento:** Explota el factor humano mediante la urgencia, el miedo, la curiosidad o la autoridad. Incluye el *phishing* (correos electrónicos fraudulentos que suplantan entidades legítimas), *spear phishing* (dirigido a personas específicas), *vishing* (engaños por llamada telefónica), *smishing* (mensajes SMS maliciosos) y *pretexting* (invención de un escenario falso para obtener datos).
+* **Ejemplo real:** En 2020, atacantes ejecutaron una campaña de *vishing* y *phishing* dirigido contra empleados de Twitter, logrando obtener credenciales internas que les permitieron tomar el control de cuentas verificadas de alto perfil (como Barack Obama, Elon Musk y Apple) para promover una estafa de criptomonedas.
+* **Detección:** Filtros antispam avanzados que analizan encabezados de correo (`SPF`, `DKIM`, `DMARC`), detección de dominios recién registrados similares a marcas conocidas (*typosquatting*) y reportes de usuarios capacitados.
+* **Prevención:** Programas continuos de concientización y simulacros de phishing para empleados, verificación por canales alternativos ante solicitudes inusuales y uso de llaves de seguridad físicas resistentes al phishing.
+
+---
