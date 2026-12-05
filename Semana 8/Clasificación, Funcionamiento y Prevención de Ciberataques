@@ -120,3 +120,16 @@ Para proteger una infraestructura frente a la cadena completa de ciberataques se
 > El aprendizaje más valioso de este trabajo fue entender la importancia de la seguridad en los niveles más básicos de la red, como la capa 2 del modelo OSI. Muchas veces se piensa que la ciberseguridad depende únicamente de tener un buen antivirus o un firewall costoso, pero herramientas como *Port Security* y *DHCP Snooping* demuestran que una mala configuración interna en un switch permite que un atacante intercepte todo el tráfico de una oficina mediante *ARP Spoofing* sin siquiera cruzar el firewall perimetral. Asimismo, casos como el de Colonial Pipeline evidencian que una sola cuenta olvidada sin doble factor de autenticación puede paralizar una infraestructura crítica nacional.
 
 ---
+
+## Conclusiones y Referencias
+
+### Conclusiones
+* Los ciberataques siguen una secuencia lógica que comienza con la recolección de información (reconocimiento) y avanza hacia la intrusión (acceso o ingeniería social) para culminar en el impacto (malware o denegación de servicio).
+* La diferenciación técnica entre virus, gusanos y troyanos es clave para diseñar defensas: mientras los troyanos se combaten principalmente con concientización y filtrado de descargas, los gusanos requieren gestión estricta de parches y segmentación de red.
+* La seguridad efectiva requiere combinar controles técnicos en todas las capas de red (desde switches locales hasta servicios en la nube) junto con una cultura organizacional enfocada en la verificación y el uso de autenticación multifactor.
+
+### Referencias
+* Cisco Systems. (2023). *Configuring Port Security and DHCP Snooping on Catalyst Switches*. Cisco Networking Academy Documentation.
+* Cybersecurity and Infrastructure Security Agency (CISA). (2021). *DarkSide Ransomware: Best Practices for Preventing Business Disruption from Ransomware Attacks* (Alert AA21-131A).
+* National Institute of Standards and Technology (NIST). (2020). *Security and Privacy Controls for Information Systems and Organizations* (NIST Special Publication 800-53, Rev. 5).
+* Stallings, W. (2020). *Cryptography and Network Security: Principles and Practice* (8.ª ed.). Pearson Education.
